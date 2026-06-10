@@ -17,7 +17,8 @@ public class SseConsumerClient {
 
     public void consumeSse() {
         WebClient client = WebClient.create("http://localhost:8080/sse-server");
-        ParameterizedTypeReference<ServerSentEvent<String>> type = new ParameterizedTypeReference<ServerSentEvent<String>>() {};
+        ParameterizedTypeReference<ServerSentEvent<String>> type = new ParameterizedTypeReference<ServerSentEvent<String>>() {
+        };
 
         Flux<ServerSentEvent<String>> eventStream = client.get()
                 .uri("/stream-sse")
@@ -25,8 +26,8 @@ public class SseConsumerClient {
                 .bodyToFlux(type);
 
         eventStream.subscribe(
-            content -> logger.info("Time {} - event: name[{}], id[{}], content[{}]",
-                LocalTime.now(), content.event(), content.id(), content.data()),
+                content -> logger.info("Time {} - event: name[{}], id[{}], content[{}]",
+                        LocalTime.now(), content.event(), content.id(), content.data()),
                 error -> logger.error("Error receiving SSE: {}", error.getMessage()),
                 () -> logger.info("SSE stream completed"));
     }
